@@ -1,0 +1,13 @@
+{
+  "name": "task-management-application",
+  "version": "1.0.0",
+  "description": "Full-stack task management application",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "dev": "node --watch server.js" },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^11.7.0",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2"
+  }
+}
