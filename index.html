@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Organize your work with TaskFlow, a simple task management app.">
+  <title>TaskFlow — Task Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="authView" class="auth-shell">
+    <section class="auth-card">
+      <div class="brand-mark">✓</div>
+      <p class="eyebrow">PLAN SMARTER · DO BETTER</p>
+      <h1>Welcome to <span>TaskFlow</span></h1>
+      <p class="muted">A calmer way to manage your day.</p>
+      <div class="tabs">
+        <button class="tab active" id="loginTab">Login</button>
+        <button class="tab" id="registerTab">Create account</button>
+      </div>
+      <form id="authForm">
+        <div id="nameField" class="field hidden">
+          <label for="name">Full name</label><input id="name" autocomplete="name" placeholder="Your name">
+        </div>
+        <div class="field">
+          <label for="email">Email address</label><input id="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+        </div>
+        <div class="field">
+          <label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="At least 8 characters" required minlength="8">
+        </div>
+        <button class="primary full" id="authSubmit" type="submit">Login</button>
+        <p id="authMessage" class="message" role="alert"></p>
+      </form>
+    </section>
+  </div>
+
+  <main id="appView" class="app-shell hidden">
+    <aside class="sidebar">
+      <a class="logo" href="#"><span class="logo-icon">✓</span> TaskFlow</a>
+      <p class="side-label">WORKSPACE</p>
+      <button class="nav-item selected" id="allNav">▦ <span>All tasks</span></button>
+      <button class="nav-item" data-filter="Pending">◷ <span>Pending</span></button>
+      <button class="nav-item" data-filter="In Progress">↗ <span>In progress</span></button>
+      <button class="nav-item" data-filter="Completed">✓ <span>Completed</span></button>
+      <div class="sidebar-bottom">
+        <div class="avatar" id="avatar">U</div>
+        <div class="user-meta"><strong id="userName">User</strong><small id="userEmail"></small></div>
+        <button id="logoutBtn" class="icon-btn" title="Log out" aria-label="Log out">↪</button>
+      </div>
+    </aside>
+
+    <section class="main-content">
+      <header class="topbar">
+        <div><p class="eyebrow">YOUR PERSONAL WORKSPACE</p><h1>My tasks</h1></div>
+        <button class="primary" id="addTaskBtn">＋ Add task</button>
+      </header>
+
+      <section class="stats">
+        <article class="stat-card"><span class="stat-icon blue">▦</span><div><p>Total tasks</p><strong id="totalCount">0</strong></div></article>
+        <article class="stat-card"><span class="stat-icon amber">◷</span><div><p>Pending</p><strong id="pendingCount">0</strong></div></article>
+        <article class="stat-card"><span class="stat-icon purple">↗</span><div><p>In progress</p><strong id="progressCount">0</strong></div></article>
+        <article class="stat-card"><span class="stat-icon green">✓</span><div><p>Completed</p><strong id="completedCount">0</strong></div></article>
+      </section>
+
+      <section class="task-panel">
+        <div class="panel-heading">
+          <div><h2 id="listTitle">All tasks</h2><p class="muted">Keep your priorities moving forward.</p></div>
+          <input id="searchInput" class="search" type="search" placeholder="⌕  Search tasks..." aria-label="Search tasks">
+        </div>
+        <div class="filters">
+          <button class="filter-chip active" data-filter="All">All</button>
+          <button class="filter-chip" data-filter="Pending">Pending</button>
+          <button class="filter-chip" data-filter="In Progress">In progress</button>
+          <button class="filter-chip" data-filter="Completed">Completed</button>
+        </div>
+        <div id="taskList" class="task-list"></div>
+        <div id="emptyState" class="empty-state hidden"><div>✦</div><h3>No tasks here yet</h3><p>Add a task and make today count.</p><button class="primary" id="emptyAddBtn">＋ Create your first task</button></div>
+      </section>
+      <p class="footer-note">Small steps. Big progress.</p>
+    </section>
+  </main>
+
+  <div id="taskModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-heading"><div><p class="eyebrow">TASK DETAILS</p><h2 id="modalTitle">Create a task</h2></div><button id="closeModal" class="icon-btn" aria-label="Close">✕</button></div>
+      <form id="taskForm">
+        <div class="field"><label for="taskTitle">Task title</label><input id="taskTitle" maxlength="100" placeholder="e.g. Finish project documentation" required></div>
+        <div class="field"><label for="taskDescription">Description</label><textarea id="taskDescription" rows="3" maxlength="1000" placeholder="Add a few details..."></textarea></div>
+        <div class="two-col">
+          <div class="field"><label for="taskStatus">Status</label><select id="taskStatus"><option>Pending</option><option>In Progress</option><option>Completed</option></select></div>
+          <div class="field"><label for="taskPriority">Priority</label><select id="taskPriority"><option>Low</option><option selected>Medium</option><option>High</option></select></div>
+        </div>
+        <div class="field"><label for="taskDue">Due date</label><input id="taskDue" type="date"></div>
+        <p id="taskMessage" class="message" role="alert"></p>
+        <div class="modal-actions"><button type="button" class="secondary" id="cancelModal">Cancel</button><button class="primary" type="submit" id="saveTaskBtn">Save task</button></div>
+      </form>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
